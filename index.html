@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inkwell & Quill: Professional writing agency specializing in high-quality content creation, copywriting, and SEO optimization. Elevate your brand with compelling content.">
+    <meta name="keywords" content="writing agency, content creation, copywriting, SEO writing, professional writing services">
+    <title>Inkwell & Quill | Professional Writing Agency</title>
+    
+    <!-- Inline Styles -->
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #3498DB;
+            --accent-color: #2980B9;
+            --light-color: #F8F9FA;
+            --dark-color: #1A252F;
+            --text-dark: #2C3E50;
+            --text-light: #5D6D7E;
+            --text-medium: #34495E;
+            --white: #FFFFFF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --container-width: 1200px;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 62.5%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: var(--text-light);
+            overflow-x: hidden;
+            padding-top: var(--header-height);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 { font-size: 4rem; }
+        h2 { font-size: 3rem; }
+        h3 { font-size: 2.4rem; }
+        h4 { font-size: 2rem; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3.2rem; }
+            h2 { font-size: 2.6rem; }
+            h3 { font-size: 2rem; }
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 8rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 6rem 0;
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 1.5rem auto 3rem;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--text-medium);
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .highlight {
+            color: var(--secondary-color);
+        }
+
+        .bg-light {
+            background-color: var(--light-color);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            border-radius: var(--border-radius);
+            font-family: 'Arial', sans-serif;
+            font-weight: 600;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .btn-large {
+            padding: 1.5rem 3rem;
+            font-size: 1.8rem;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .nav-menu {
+                gap: 2rem;
+            }
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 1rem;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 6rem 0 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--light-color) 0%, rgba(248, 249, 250, 0.8) 100%);
+            z-index: -1;
+        }
+
+        @media (max-width: 768px) {
+            .hero::before {
+                width: 100%;
+                opacity: 0.3;
+            }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        .hero-text p {
+            font-size: 1.8rem;
+            color: var(--text-medium);
+            margin-bottom: 3rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 576px) {
+            .hero-cta {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .hero-cta .btn {
+                width: 100%;
+            }
+        }
+
+        .hero-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: var(--transition);
+        }
+
+        .hero-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+            border-top-color: var(--secondary-color);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+            font-size: 2.4rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .service-features {
+            margin-top: 2rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: var(--text-medium);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .why-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .why-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: rgba(52, 152, 219, 0.1);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .why-item h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .about-text h2 {
+            text-align: left;
+        }
+
+        .about-text h2::after {
+            margin: 1.5rem 0 2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+        }
+
+        @media (max-width: 992px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .contact-info h2 {
+            text-align: left;
+        }
+
+        .contact-info h2::after {
+            margin: 1.5rem 0 2rem;
+        }
+
+        .contact-details {
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 4rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 576px) {
+            .contact-form {
+                padding: 3rem 2rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1.6rem;
+            transition: var(--transition);
+            background: var(--light-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 1.4rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-control.error {
+            border-color: #e74c3c;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0V100H1000V0C500,100 500,100 0,0Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .cta-section h2 {
+                font-size: 2.8rem;
+            }
+        }
+
+        .cta-section p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 6rem 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .footer-col address {
+            font-style: normal;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        @media (max-width: 576px) {
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            opacity: 0.7;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* ===== MOBILE MENU STYLES ===== */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: var(--header-height);
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 4rem 2rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s ease;
+                gap: 2rem;
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu a {
+                font-size: 2rem;
+                padding: 1rem 0;
+            }
+
+            .mobile-menu-btn.active span:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+
+            .mobile-menu-btn.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .mobile-menu-btn.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.2s; }
+        .animate-delay-2 { animation-delay: 0.4s; }
+        .animate-delay-3 { animation-delay: 0.6s; }
+
+        /* ===== ACCESSIBILITY ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only">Skip to main content</a>
+
+    <!-- Header & Navigation -->
+    <header class="header" role="banner">
+        <div class="container">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="#home" class="logo">
+                    <span class="logo-icon">✍️</span>
+                    <span>Inkwell & Quill</span>
+                </a>
+                
+                <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" role="menubar">
+                    <li role="none"><a href="#home" class="active" role="menuitem">Home</a></li>
+                    <li role="none"><a href="#about" role="menuitem">About</a></li>
+                    <li role="none"><a href="#services" role="menuitem">Services</a></li>
+                    <li role="none"><a href="#why-choose-us" role="menuitem">Why Choose Us</a></li>
+                    <li role="none"><a href="#contact" class="btn btn-primary" role="menuitem">Get a Quote</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text animate-fade-in-up">
+                        <h1 id="hero-heading">Elevate Your Brand with <span class="highlight">Compelling Content</span></h1>
+                        <p>Professional writing services that drive engagement, boost SEO, and convert readers into customers. Let our words work for your business.</p>
+                        <div class="hero-cta">
+                            <a href="#contact" class="btn btn-primary btn-large">Start Your Project</a>
+                            <a href="#services" class="btn btn-secondary btn-large">View Our Services</a>
+                        </div>
+                    </div>
+                    <div class="hero-image animate-fade-in-up animate-delay-1">
+                        <!-- Hero image placeholder - in production, replace with actual image -->
+                        <div style="background: linear-gradient(135deg, #2C3E50 0%, #3498DB 100%); height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                            Professional Writing Workspace
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section" aria-labelledby="services-heading">
+            <div class="container">
+                <h2 id="services-heading" class="section-title">Our <span class="highlight">Writing Services</span></h2>
+                <p class="section-subtitle">Comprehensive content solutions tailored to your business needs and goals</p>
+                
+                <div class="services-grid">
+                    <div class="service-card animate-fade-in-up">
+                        <div class="service-icon">📝</div>
+                        <h3>Content Writing</h3>
+                        <p>Engaging blog posts, articles, and web content that tells your brand's story and builds authority in your industry.</p>
+                        <ul class="service-features">
+                            <li>Blog Posts & Articles</li>
+                            <li>Website Content</li>
+                            <li>Case Studies</li>
+                            <li>Newsletters</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card animate-fade-in-up animate-delay-1">
+                        <div class="service-icon">💼</div>
+                        <h3>Copywriting</h3>
+                        <p>Persuasive copy that drives action, increases conversion rates, and communicates your value proposition effectively.</p>
+                        <ul class="service-features">
+                            <li>Sales Pages</li>
+                            <li>Email Campaigns</li>
+                            <li>Ad Copy</li>
+                            <li>Product Descriptions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card animate-fade-in-up animate-delay-2">
+                        <div class="service-icon">🔍</div>
+                        <h3>SEO Writing</h3>
+                        <p>Optimized content that ranks higher in search engines and attracts qualified, organic traffic to your website.</p>
+                        <ul class="service-features">
+                            <li>Keyword Research</li>
+                            <li>SEO-Optimized Articles</li>
+                            <li>Meta Descriptions</li>
+                            <li>Content Strategy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-choose-us" class="section bg-light" aria-labelledby="why-choose-us-heading">
+            <div class="container">
+                <h2 id="why-choose-us-heading" class="section-title">Why Choose <span class="highlight">Inkwell & Quill</span></h2>
+                <p class="section-subtitle">What sets us apart in the competitive world of content creation</p>
+                
+                <div class="why-grid">
+                    <div class="why-item animate-fade-in-up">
+                        <div class="why-number">01</div>
+                        <h3>Industry Expertise</h3>
+                        <p>Our writers specialize in multiple industries with 10+ years of collective experience across various sectors.</p>
+                    </div>
+                    
+                    <div class="why-item animate-fade-in-up animate-delay-1">
+                        <div class="why-number">02</div>
+                        <h3>Quality Assurance</h3>
+                        <p>Every piece undergoes rigorous editing, proofreading, and quality checks before delivery to ensure perfection.</p>
+                    </div>
+                    
+                    <div class="why-item animate-fade-in-up animate-delay-2">
+                        <div class="why-number">03</div>
+                        <h3>SEO Optimization</h3>
+                        <p>We craft content that's both human-friendly and search-engine optimized for maximum visibility and impact.</p>
+                    </div>
+                    
+                    <div class="why-item animate-fade-in-up animate-delay-3">
+                        <div class="why-number">04</div>
+                        <h3>Fast Turnaround</h3>
+                        <p>Meeting deadlines without compromising on quality is our promise. We deliver exceptional work on time, every time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section" aria-labelledby="about-heading">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text animate-fade-in-up">
+                        <h2 id="about-heading">About <span class="highlight">Inkwell & Quill</span></h2>
+                        <p>Founded with a passion for powerful storytelling and strategic communication, Inkwell & Quill brings together a team of experienced writers, editors, and content strategists dedicated to helping businesses communicate effectively.</p>
+                        <p>We believe that great content isn't just about words—it's about connecting with your audience, building trust, and driving meaningful results. Our approach combines creative excellence with strategic thinking to deliver content that makes an impact.</p>
+                        
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Projects Completed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">10+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image animate-fade-in-up animate-delay-1">
+                        <!-- About image placeholder -->
+                        <div style="background: linear-gradient(135deg, #3498DB 0%, #2C3E50 100%); height: 500px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; box-shadow: var(--shadow-heavy);">
+                            Our Team of Writers
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-content animate-fade-in-up">
+                    <h2 id="cta-heading">Ready to Transform Your Content Strategy?</h2>
+                    <p>Let's discuss how our writing expertise can elevate your brand and drive real business results. Get your free consultation today.</p>
+                    <a href="#contact" class="btn btn-primary btn-large">Get Your Free Consultation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section" aria-labelledby="contact-heading">
+            <div class="container">
+                <h2 id="contact-heading" class="section-title">Get In <span class="highlight">Touch</span></h2>
+                <p class="section-subtitle">Ready to start your next project? Contact us today for a free consultation and quote.</p>
+                
+                <div class="contact-content">
+                    <div class="contact-info animate-fade-in-up">
+                        <h2>Contact Information</h2>
+                        <p>Have a project in mind? We'd love to hear about it. Send us a message and we'll respond within 24 hours.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">✉️</div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>contact@inkwellquill.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>123 Writing Lane<br>Content City, CC 10101</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form animate-fade-in-up animate-delay-1">
+                        <form id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-control" required placeholder="Your name">
+                                <div class="error-message" id="nameError">Please enter your name</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" required placeholder="your.email@example.com">
+                                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Service Interested In</label>
+                                <select id="service" class="form-control">
+                                    <option value="">Select a service</option>
+                                    <option value="content">Content Writing</option>
+                                    <option value="copy">Copywriting</option>
+                                    <option value="seo">SEO Writing</option>
+                                    <option value="multiple">Multiple Services</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Project Details *</label>
+                                <textarea id="message" class="form-control" required placeholder="Tell us about your project..."></textarea>
+                                <div class="error-message" id="messageError">Please enter your message</div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Inkwell & Quill</h4>
+                    <p>Professional writing services that deliver results. Elevate your content with our team of experienced writers and content strategists.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Content Writing</a></li>
+                        <li><a href="#services">Copywriting</a></li>
+                        <li><a href="#services">SEO Writing</a></li>
+                        <li><a href="#services">Blog Writing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p>contact@inkwellquill.com</p>
+                        <p>+1 (555) 123-4567</p>
+                        <p>123 Writing Lane<br>Content City, CC 10101</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2024</span> Inkwell & Quill. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                    this.setAttribute('aria-expanded', 
+                        this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'
+                    );
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuBtn.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    
+                    // Update active link
+                    document.querySelectorAll('.nav-menu a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    link.classList.add('active');
+                });
+            });
+            
+            // Set current year in footer
+            const currentYear = document.getElementById('current-year');
+            if (currentYear) {
+                currentYear.textContent = new Date().getFullYear();
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#' || href === '#!') return;
+                    
+                    if (href.startsWith('#') && document.querySelector(href)) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = target.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Form validation
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name');
+                    const email = document.getElementById('email');
+                    const message = document.getElementById('message');
+                    let isValid = true;
+                    
+                    // Reset errors
+                    document.querySelectorAll('.error-message').forEach(error => {
+                        error.style.display = 'none';
+                    });
+                    document.querySelectorAll('.form-control').forEach(input => {
+                        input.classList.remove('error');
+                    });
+                    
+                    // Name validation
+                    if (!name.value.trim()) {
+                        document.getElementById('nameError').style.display = 'block';
+                        name.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    // Email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!email.value.trim() || !emailRegex.test(email.value)) {
+                        document.getElementById('emailError').style.display = 'block';
+                        email.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    // Message validation
+                    if (!message.value.trim()) {
+                        document.getElementById('messageError').style.display = 'block';
+                        message.classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (isValid) {
+                        // Show success message
+                        alert('Thank you for your message! We will get back to you within 24 hours.');
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Optional: Send form data to server here
+                        // const formData = new FormData(contactForm);
+                        // fetch('/submit-form', { method: 'POST', body: formData })
+                        //     .then(response => response.json())
+                        //     .then(data => console.log('Success:', data))
+                        //     .catch(error => console.error('Error:', error));
+                    }
+                });
+            }
+            
+            // Animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.service-card, .why-item, .about-text, .about-image, .contact-info, .contact-form, .cta-content').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Header scroll effect
+            const header = document.querySelector('.header');
+            let lastScroll = 0;
+            
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll <= 0) {
+                    header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                    return;
+                }
+                
+                if (currentScroll > lastScroll && currentScroll > 100) {
+                    // Scrolling down
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up
+                    header.style.transform = 'translateY(0)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                }
+                
+                lastScroll = currentScroll;
+                
+                // Update active nav link based on scroll position
+                updateActiveNavLink();
+            });
+            
+            // Update active nav link on scroll
+            function updateActiveNavLink() {
+                const sections = document.querySelectorAll('section[id]');
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    const sectionId = section.getAttribute('id');
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-menu a').forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Initialize
+            updateActiveNavLink();
+        });
+    </script>
+</body>
+</html>
